@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나라사키 토모아 — 하늘을 나는 클라이머</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;700&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #FF5C00;
+    --orange-dim: #cc4900;
+    --cream: #F5F0E8;
+    --dark: #0A0A0A;
+    --mid: #141414;
+    --gray: #888;
+    --light-gray: #ccc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Noto Sans KR', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--orange);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--orange);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 0.6;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--orange); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: difference;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.2em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(255,92,0,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(255,92,0,0.06) 0%, transparent 50%),
+      linear-gradient(180deg, #0A0A0A 0%, #111 100%);
+  }
+
+  /* Animated rock texture lines */
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.07;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -20%;
+    width: 140%; height: 200%;
+    background: repeating-linear-gradient(
+      -35deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.5) 60px,
+      rgba(255,255,255,0.5) 61px
+    );
+  }
+
+  .hero-number {
+    position: absolute;
+    top: 50%;
+    right: -2%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(180px, 28vw, 380px);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,92,0,0.15);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-tag {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(70px, 13vw, 180px);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-title span { color: var(--orange); }
+
+  .hero-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(16px, 2.5vw, 26px);
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--light-gray);
+    margin-top: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 60px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--orange);
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    font-family: 'Oswald', sans-serif;
+  }
+
+  .scroll-hint {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gray);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--orange), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.4; transform: scaleY(0.7); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 120px 48px; }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* PROFILE */
+  .profile {
+    background: var(--mid);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .profile-image-wrap {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+
+  .profile-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #222 40%, #1a1a1a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    border: 1px solid rgba(255,92,0,0.2);
+  }
+
+  .climber-svg {
+    width: 120px;
+    opacity: 0.5;
+  }
+
+  .profile-image-placeholder p {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .orange-bar {
+    position: absolute;
+    top: 0; left: -8px;
+    width: 4px;
+    height: 100%;
+    background: var(--orange);
+  }
+
+  .profile-info { padding: 20px 0; }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 40px;
+    margin-top: 40px;
+  }
+
+  .profile-field {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 16px;
+  }
+
+  .field-key {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+
+  .field-val {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  /* ACHIEVEMENTS / TIMELINE */
+  .achievements { background: var(--dark); }
+
+  .timeline {
+    margin-top: 60px;
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--orange), rgba(255,92,0,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    padding-left: 24px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -45px;
+    top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 12px var(--orange);
+  }
+
+  .timeline-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .timeline-event {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .timeline-detail {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* DISCIPLINES */
+  .disciplines { background: var(--mid); }
+
+  .disciplines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .disc-card {
+    background: var(--dark);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+
+  .disc-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .disc-card:hover::after { transform: scaleX(1); }
+  .disc-card:hover { background: #111; }
+
+  .disc-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,92,0,0.08);
+    line-height: 1;
+    position: absolute;
+    top: 20px; right: 20px;
+    letter-spacing: -0.05em;
+  }
+
+  .disc-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .disc-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .disc-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--light-gray);
+  }
+
+  /* STYLE / STRENGTHS */
+  .style-section { background: var(--dark); }
+
+  .style-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .style-left {}
+
+  .style-quote {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--cream);
+    border-left: 3px solid var(--orange);
+    padding-left: 28px;
+    margin-top: 40px;
+  }
+
+  .strengths-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .strength-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .strength-bar-wrap {
+    width: 100%;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .strength-bar-item {}
+
+  .bar-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .bar-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light-gray);
+  }
+
+  .bar-val {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--orange);
+    font-size: 1rem;
+  }
+
+  .bar-track {
+    height: 2px;
+    background: rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--orange), #ff8c42);
+    width: 0;
+    transition: width 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* GALLERY */
+  .gallery { background: var(--mid); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 240px 240px;
+    gap: 4px;
+    margin-top: 60px;
+  }
+
+  .gallery-item {
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: transform 0.4s ease;
+  }
+
+  .gallery-item:hover { transform: scale(0.98); }
+
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #111 0%, #1d1d1d 50%, #111 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.12);
+  }
+
+  .gallery-placeholder span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .gallery-placeholder svg {
+    width: 32px;
+    opacity: 0.3;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #050505;
+    padding: 80px 48px 48px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .footer-name span { color: var(--orange); }
+
+  .footer-tagline {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    color: var(--gray);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    margin-top: 8px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+  }
+
+  .footer-link {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--orange); }
+
+  .footer-bottom {
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.2);
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.15em;
+  }
+
+  .footer-flag {
+    font-size: 1.4rem;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .hero { padding: 0 24px 60px; }
+    .hero-number { font-size: 150px; right: -10%; }
+    .profile { grid-template-columns: 1fr; gap: 40px; }
+    .disciplines-grid { grid-template-columns: 1fr; }
+    .style-grid { grid-template-columns: 1fr; gap: 40px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 180px); }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+    .footer-top { flex-direction: column; gap: 40px; }
+    .footer-links { align-items: flex-start; }
+    .hero-stats { gap: 28px; }
+    .profile-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">楢﨑智亜</a>
+  <ul class="nav-links">
+    <li><a href="#profile">프로필</a></li>
+    <li><a href="#achievements">성과</a></li>
+    <li><a href="#disciplines">종목</a></li>
+    <li><a href="#style">스타일</a></li>
+    <li><a href="#gallery">갤러리</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-number">96</div>
+
+  <div class="hero-tag">스포츠 클라이밍 • 일본 국가대표</div>
+  <h1 class="hero-title">나라사키<br><span>토모아</span></h1>
+  <p class="hero-sub">하늘을 나는 클라이머</p>
+
+  <div class="hero-bottom">
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">🥈</span>
+        <span class="stat-label">도쿄 올림픽</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">월드컵 우승</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">1996</span>
+        <span class="stat-label">출생연도</span>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>스크롤</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="profile" id="profile">
+  <div class="profile-image-wrap reveal">
+    <div class="orange-bar"></div>
+    <div class="profile-image-placeholder">
+      <svg class="climber-svg" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="15" r="12" stroke="#FF5C00" stroke-width="2"/>
+        <path d="M50 27 L42 55 L30 75" stroke="#FF5C00" stroke-width="2" stroke-linecap="round"/>
+        <path d="M50 27 L58 55 L72 70" stroke="#FF5C00" stroke-width="2" stroke-linecap="round"/>
+        <path d="M42 40 L30 35" stroke="#FF5C00" stroke-width="2" stroke-linecap="round"/>
+        <path d="M58 40 L75 38" stroke="#FF5C00" stroke-width="2" stroke-linecap="round"/>
+        <path d="M42 55 L38 85 L32 110" stroke="#FF5C00" stroke-width="2" stroke-linecap="round"/>
+        <path d="M42 55 L52 80 L48 110" stroke="#FF5C00" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p>athlete photo</p>
+    </div>
+  </div>
+
+  <div class="profile-info">
+    <div class="reveal">
+      <div class="section-label">선수 정보</div>
+      <h2 class="section-title">PROFILE</h2>
+    </div>
+    <div class="profile-grid reveal">
+      <div class="profile-field">
+        <div class="field-key">본명</div>
+        <div class="field-val">나라사키 토모아 (楢﨑智亜)</div>
+      </div>
+      <div class="profile-field">
+        <div class="field-key">생년월일</div>
+        <div class="field-val">1996년 9월 22일</div>
+      </div>
+      <div class="profile-field">
+        <div class="field-key">출신지</div>
+        <div class="field-val">일본 미야자키현</div>
+      </div>
+      <div class="profile-field">
+        <div class="field-key">국적</div>
+        <div class="field-val">🇯🇵 일본</div>
+      </div>
+      <div class="profile-field">
+        <div class="field-key">주종목</div>
+        <div class="field-val">볼더링, 리드, 스피드</div>
+      </div>
+      <div class="profile-field">
+        <div class="field-key">형제</div>
+        <div class="field-val">나라사키 렌 (동생, 동일 종목)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+  <div class="reveal">
+    <div class="section-label">주요 기록</div>
+    <h2 class="section-title">ACHIEVEMENTS</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2017</div>
+      <div class="timeline-event">IFSC 볼더링 월드컵 — 첫 우승</div>
+      <div class="timeline-detail">세계 무대에 강렬하게 데뷔하며 일본 클라이밍의 새 시대를 열다</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2018</div>
+      <div class="timeline-event">IFSC 세계선수권 볼더링 — 은메달</div>
+      <div class="timeline-detail">인스부르크 세계선수권에서 폭발적인 퍼포먼스로 세계 정상급임을 증명</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2019</div>
+      <div class="timeline-event">IFSC 월드컵 볼더링 시리즈 다수 우승</div>
+      <div class="timeline-detail">시즌 내내 압도적인 성적으로 세계 랭킹 최상위권 유지</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2021</div>
+      <div class="timeline-event">도쿄 올림픽 — 🥈 은메달</div>
+      <div class="timeline-detail">스포츠 클라이밍 올림픽 첫 정식 채택 대회에서 남자 콤바인 은메달 획득. 일본 클라이밍 역사에 길이 남을 순간</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2022–23</div>
+      <div class="timeline-event">세계선수권 & 월드컵 연속 메달</div>
+      <div class="timeline-detail">볼더링 및 콤바인 이벤트에서 지속적으로 포디엄에 올라 세계 톱 클라이머 지위 유지</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2024</div>
+      <div class="timeline-event">파리 올림픽 출전</div>
+      <div class="timeline-detail">두 번째 올림픽 무대에서도 세계 최고 수준의 클라이밍을 선보임</div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINES -->
+<section class="disciplines" id="disciplines">
+  <div class="reveal">
+    <div class="section-label">경기 종목</div>
+    <h2 class="section-title">DISCIPLINES</h2>
+  </div>
+
+  <div class="disciplines-grid">
+    <div class="disc-card reveal">
+      <div class="disc-num">01</div>
+      <div class="disc-icon">🪨</div>
+      <div class="disc-name">볼더링</div>
+      <div class="disc-desc">로프 없이 낮은 암벽을 오르는 종목. 4분 내에 여러 문제를 해결하는 방식으로 진행되며, 토모아의 핵심 강점 종목. 폭발적인 점프력과 창의적인 무브 선택으로 독보적인 스타일을 자랑한다.</div>
+    </div>
+    <div class="disc-card reveal">
+      <div class="disc-num">02</div>
+      <div class="disc-icon">🏔</div>
+      <div class="disc-name">리드</div>
+      <div class="disc-desc">높은 벽을 로프를 걸며 오르는 종목. 6분 내에 최대한 높이 올라가야 한다. 지구력과 루트 읽기 능력이 핵심이며, 토모아는 볼더링의 파워와 리드의 지구력을 겸비한 만능형 선수로 꼽힌다.</div>
+    </div>
+    <div class="disc-card reveal">
+      <div class="disc-num">03</div>
+      <div class="disc-icon">⚡</div>
+      <div class="disc-name">스피드</div>
+      <div class="disc-desc">표준화된 15m 벽을 얼마나 빠르게 오르는지 겨루는 종목. 세계 기록은 5초 이내. 순간 폭발력과 정확한 발판 디딤이 관건이며, 올림픽 콤바인 종목의 일부로 편성되어 있다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STYLE -->
+<section class="style-section" id="style">
+  <div class="style-grid">
+    <div>
+      <div class="reveal">
+        <div class="section-label">선수 특성</div>
+        <h2 class="section-title">STYLE &<br>STRENGTHS</h2>
+      </div>
+      <blockquote class="style-quote reveal">
+        "불가능해 보이는 루트를<br>가능하게 만드는 것이<br>클라이밍의 매력이다."
+      </blockquote>
+    </div>
+
+    <div class="strength-bar-wrap reveal">
+      <div class="strength-bar-item">
+        <div class="bar-top">
+          <span class="bar-name">폭발적 점프력</span>
+          <span class="bar-val">98</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="98"></div></div>
+      </div>
+      <div class="strength-bar-item">
+        <div class="bar-top">
+          <span class="bar-name">볼더링 문제 해결력</span>
+          <span class="bar-val">97</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="97"></div></div>
+      </div>
+      <div class="strength-bar-item">
+        <div class="bar-top">
+          <span class="bar-name">순발력 & 파워</span>
+          <span class="bar-val">96</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="96"></div></div>
+      </div>
+      <div class="strength-bar-item">
+        <div class="bar-top">
+          <span class="bar-name">창의적 무브 선택</span>
+          <span class="bar-val">99</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="99"></div></div>
+      </div>
+      <div class="strength-bar-item">
+        <div class="bar-top">
+          <span class="bar-name">정신력 & 집중력</span>
+          <span class="bar-val">95</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="95"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="reveal">
+    <div class="section-label">포토 갤러리</div>
+    <h2 class="section-title">GALLERY</h2>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        <span>도쿄 올림픽 2020</span>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        <span>월드컵 볼더링</span>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        <span>세계선수권</span>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        <span>파리 올림픽 2024</span>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        <span>트레이닝</span>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        <span>시상식</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-name">나라사키<br><span>토모아</span></div>
+      <div class="footer-tagline">하늘을 나는 클라이머 • 일본의 자존심</div>
+    </div>
+    <div class="footer-links">
+      <a href="#" class="footer-link">Instagram</a>
+      <a href="#" class="footer-link">Twitter / X</a>
+      <a href="#" class="footer-link">YouTube</a>
+      <a href="#" class="footer-link">IFSC Profile</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 나라사키 토모아 팬사이트 — FAN MADE</span>
+    <span class="footer-flag">🇯🇵</span>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Intersection observer for reveals
+  const reveals = document.querySelectorAll('.reveal');
+  const timelineItems = document.querySelectorAll('.timeline-item');
+  const barFills = document.querySelectorAll('.bar-fill');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  const timelineObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        timelineObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  timelineItems.forEach(el => timelineObserver.observe(el));
+
+  // Skill bars
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        barFills.forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        barObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const barWrap = document.querySelector('.strength-bar-wrap');
+  if (barWrap) barObserver.observe(barWrap);
+</script>
+</body>
+</html>
